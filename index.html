@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Objects avec Lettres</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Contrôles</h2>
+        </div>
+        <div class="sidebar-content">
+            <div class="control-section">
+                <h3>Forme</h3>
+                <div class="control-group">
+                    <label for="shape-select">Type</label>
+                    <select id="shape-select">
+                        <option value="sphere">Sphère</option>
+                        <option value="box">Cube</option>
+                        <option value="torus">Tore</option>
+                        <option value="cylinder">Cylindre</option>
+                        <option value="cone">Cône</option>
+                        <option value="torusKnot1">Nœud Trèfle (3,2)</option>
+                        <option value="torusKnot2">Nœud Complexe (5,3)</option>
+                        <option value="torusKnot3">Nœud Étoile (7,2)</option>
+                        <option value="figure8">Nœud Figure-8</option>
+                        <option value="lemniscate">Lemniscate (∞)</option>
+                        <option value="helixDouble">Double Hélice</option>
+                        <option value="spiral3D">Spirale 3D</option>
+                        <option value="mobius">Ruban de Möbius</option>
+                        <option value="torusKnot4">Nœud Spiralé (8,3)</option>
+                        <option value="torusKnot5">Nœud Ultra (9,4)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="shape-size-slider">Taille <span id="shape-size-value">1.0</span></label>
+                    <input type="range" id="shape-size-slider" min="0.5" max="2" step="0.1" value="1">
+                </div>
+                <div class="control-section">
+                    <h3>Déformation</h3>
+                    <div class="control-group">
+                        <label for="deformation-slider">Fréquence <span id="deformation-value">0.0</span></label>
+                        <input type="range" id="deformation-slider" min="0" max="5" step="0.1" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="deformation-amplitude-slider">Amplitude <span id="deformation-amplitude-value">0.2</span></label>
+                        <input type="range" id="deformation-amplitude-slider" min="0" max="1" step="0.05" value="0.2">
+                    </div>
+                    <div class="control-group">
+                        <label for="deformation-speed-slider">Vitesse <span id="deformation-speed-value">1.0</span></label>
+                        <input type="range" id="deformation-speed-slider" min="0" max="3" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Texte / Image</h3>
+                <div class="control-group">
+                    <label for="image-input">Charger une image</label>
+                    <input type="file" id="image-input" accept="image/*">
+                    <button id="clear-image-btn" style="margin-top: 8px; padding: 6px 12px; background: #2a2a35; border: 1px solid #353540; border-radius: 4px; color: #e0e0e0; cursor: pointer; font-size: 12px; display: none;">Supprimer l'image</button>
+                </div>
+                <div class="control-group">
+                    <label for="letter-input">Mot / Phrase</label>
+                    <input type="text" id="letter-input" value="A" placeholder="Entrez votre texte">
+                </div>
+                <div class="control-group">
+                    <label for="letter-size-slider">Taille <span id="letter-size-value">1.0</span></label>
+                    <input type="range" id="letter-size-slider" min="0.1" max="10" step="0.1" value="1">
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Carrés</h3>
+                <div class="control-group">
+                    <label for="square-size-slider">Taille <span id="square-size-value">1.0</span></label>
+                    <input type="range" id="square-size-slider" min="0.01" max="10" step="0.01" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="spacing-slider">Espacement <span id="spacing-value">2</span></label>
+                    <input type="range" id="spacing-slider" min="1" max="10" step="1" value="2">
+                </div>
+                <div class="control-group">
+                    <label for="depth-variance-slider">Variance profondeur <span id="depth-variance-value">1.0</span></label>
+                    <input type="range" id="depth-variance-slider" min="0" max="3" step="0.1" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="stable-overlapping-toggle">
+                        <input type="checkbox" id="stable-overlapping-toggle" checked>
+                        Overlapping stable
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label for="hide-backfaces-toggle">
+                        <input type="checkbox" id="hide-backfaces-toggle" checked>
+                        Masquer face arrière
+                    </label>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Couleurs</h3>
+                <div class="control-group">
+                    <label for="square-color">Carrés</label>
+                    <input type="color" id="square-color" value="#4a90e2">
+                </div>
+                <div class="control-group">
+                    <label for="letter-color">Lettres</label>
+                    <input type="color" id="letter-color" value="#ffffff">
+                </div>
+                <div class="control-group">
+                    <label for="bg-color">Fond</label>
+                    <input type="color" id="bg-color" value="#0a0a0f">
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Animation</h3>
+                <div class="control-group">
+                    <label for="speed-slider">Vitesse <span id="speed-value">1.0</span></label>
+                    <input type="range" id="speed-slider" min="0" max="5" step="0.1" value="1">
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Export</h3>
+                <div class="control-group">
+                    <label for="export-duration-slider">Durée (s) <span id="export-duration-value">5</span></label>
+                    <input type="range" id="export-duration-slider" min="1" max="30" step="1" value="5">
+                </div>
+                <div class="control-group">
+                    <label for="export-resolution-select">Résolution</label>
+                    <select id="export-resolution-select">
+                        <option value="1080p">1080p (1920x1080)</option>
+                        <option value="1440p">1440p (2560x1440)</option>
+                        <option value="4k" selected>4K (3840x2160)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="export-btn">Exporter WebM</button>
+                </div>
+                <div class="control-group" id="export-status" style="display: none;">
+                    <span style="font-size: 10px; color: #4a90e2;">Export en cours...</span>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <h3>Affichage</h3>
+                <div class="control-group">
+                    <label for="technical-mode-toggle">
+                        <input type="checkbox" id="technical-mode-toggle">
+                        Mode technique
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label for="extreme-technical-toggle">
+                        <input type="checkbox" id="extreme-technical-toggle">
+                        Mode extrême
+                    </label>
+                </div>
+            </div>
+            
+            <div class="control-section" id="technical-colors-section" style="display: none;">
+                <h3>Couleurs techniques</h3>
+                <div class="control-group">
+                    <label for="wireframe-color">Contours</label>
+                    <input type="color" id="wireframe-color" value="#00ff00">
+                </div>
+                <div class="control-group">
+                    <label for="axes-color">Axes</label>
+                    <input type="color" id="axes-color" value="#ffffff">
+                </div>
+                <div class="control-group">
+                    <label for="box-color">Hitbox</label>
+                    <input type="color" id="box-color" value="#ff0000">
+                </div>
+                <div class="control-group">
+                    <label for="grid-color">Grille</label>
+                    <input type="color" id="grid-color" value="#444444">
+                </div>
+                <div class="control-group">
+                    <label for="points-color">Points</label>
+                    <input type="color" id="points-color" value="#ffff00">
+                </div>
+                <div class="control-group extreme-color-control" style="display: none;">
+                    <label for="normals-color">Normales</label>
+                    <input type="color" id="normals-color" value="#00ffff">
+                </div>
+                <div class="control-group extreme-color-control" style="display: none;">
+                    <label for="centroid-color">Centroïde</label>
+                    <input type="color" id="centroid-color" value="#ff00ff">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="canvas-container"></div>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+

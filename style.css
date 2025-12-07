@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
+    background: #000000;
+    color: #e0e0e0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+.sidebar {
+    width: 240px;
+    background: #0a0a0a;
+    border-right: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.sidebar-header h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.sidebar-content {
+    padding: 12px;
+    flex: 1;
+}
+
+.control-section {
+    margin-bottom: 18px;
+}
+
+.control-section:last-child {
+    margin-bottom: 0;
+}
+
+.control-section h3 {
+    font-size: 9px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.control-group {
+    margin-bottom: 10px;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-group label {
+    display: block;
+    font-size: 11px;
+    color: #b0b0b0;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.control-group label input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #4a90e2;
+}
+
+.control-group label span {
+    float: right;
+    color: #666;
+    font-weight: 400;
+}
+
+.control-group select,
+.control-group input[type="text"] {
+    width: 100%;
+    padding: 6px 8px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 11px;
+    font-family: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
+    transition: all 0.2s ease;
+}
+
+.control-group select:hover,
+.control-group input[type="text"]:hover {
+    border-color: #353540;
+    background: #1f1f2a;
+}
+
+.control-group select:focus,
+.control-group input[type="text"]:focus {
+    outline: none;
+    border-color: #4a90e2;
+    background: #1f1f2a;
+}
+
+.control-group input[type="color"] {
+    width: 100%;
+    height: 32px;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    background: #0f0f0f;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.control-group input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.control-group input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: #0f0f0f;
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #4a90e2;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:hover {
+    background: #5aa0f2;
+    transform: scale(1.1);
+}
+
+.control-group input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #4a90e2;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.control-group input[type="range"]::-moz-range-thumb:hover {
+    background: #5aa0f2;
+    transform: scale(1.1);
+}
+
+.control-group input[type="file"] {
+    width: 100%;
+    padding: 6px 8px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.control-group input[type="file"]:hover {
+    border-color: #2a2a2a;
+    background: #151515;
+}
+
+.control-group button {
+    width: 100%;
+    padding: 8px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.control-group button:hover:not(:disabled) {
+    background: #2a2a2a;
+    border-color: #4a90e2;
+}
+
+.control-group button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#canvas-container {
+    flex: 1;
+    height: 100vh;
+    background: #000000;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Scrollbar personnalisée */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #1a1a1a;
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #2a2a2a;
+}
